@@ -1,18 +1,18 @@
 package com.gar.project.employee_management_system.service;
 
-import com.gar.project.employee_management_system.model.Employee;
-
-
-import java.util.List;
+import com.gar.project.employee_management_system.dto.EmployeeRequestDTO;
+import com.gar.project.employee_management_system.dto.EmployeeResponseDTO;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface EmployeeService {
-    Employee saveEmployee(Employee employee);
+    EmployeeResponseDTO saveEmployee(EmployeeRequestDTO employeeRequestDTO);
 
-    List<Employee> getAllEmployees();
+    Page<EmployeeResponseDTO> getAllEmployees(Pageable pageable);
 
-    Employee getEmployeeById(Long id);
+    EmployeeResponseDTO getEmployeeById(Long id);
 
-    Employee updateEmployee(Long id, Employee employee);
+    EmployeeResponseDTO updateEmployee(Long id, EmployeeRequestDTO employeeRequestDTO);
 
     void deleteEmployee(Long id);
 }
